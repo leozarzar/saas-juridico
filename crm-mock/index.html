@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meetalo — CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- =================== SIDEBAR =================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__header">
+        <div class="logo">
+          <div class="logo__mark">M</div>
+          <span class="logo__text">Meetalo</span>
+        </div>
+        <button class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav">
+        <div class="nav-section">
+          <a class="nav-item" data-route="leads" href="#leads">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            <span>Leads</span>
+          </a>
+          <a class="nav-item" data-route="pipeline" href="#pipeline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="18"/><rect x="11" y="3" width="6" height="14"/><rect x="19" y="3" width="2" height="8"/></svg>
+            <span>Pipeline</span>
+          </a>
+          <a class="nav-item" data-route="calendar" href="#calendar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Calendar</span>
+          </a>
+          <a class="nav-item" data-route="activities" href="#activities">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Activities</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="nav-item nav-item--small" href="#help">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg>
+          <span>Help</span>
+        </a>
+        <a class="nav-item nav-item--small" href="#settings">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33h0a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51h0a1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v0a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+
+        <div class="usage-card">
+          <div class="usage-card__label">68% of free records used</div>
+          <div class="usage-card__bar"><div class="usage-card__fill" style="width: 68%"></div></div>
+          <button class="btn btn--primary btn--full">Upgrade subscription</button>
+        </div>
+
+        <div class="user-card">
+          <div class="user-card__avatar">LA</div>
+          <div class="user-card__info">
+            <div class="user-card__name">Leonardo Andrade</div>
+            <div class="user-card__email">leomussa@icloud.com</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =================== MAIN =================== -->
+    <main class="main" id="main">
+      <div class="view" id="view"><!-- views are rendered here --></div>
+    </main>
+
+    <!-- =================== LIVE INDICATOR =================== -->
+    <div class="live-indicator" id="liveIndicator" title="WebSocket connection">
+      <span class="live-dot"></span>
+      <span class="live-text">Live</span>
+    </div>
+
+    <!-- =================== TOAST =================== -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <!-- =================== DRAWER =================== -->
+    <div class="drawer" id="drawer" hidden>
+      <div class="drawer__backdrop" data-close></div>
+      <div class="drawer__panel" id="drawerPanel"></div>
+    </div>
+
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

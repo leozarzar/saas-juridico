@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel de Testes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+
+    <header class="header">
+      <div class="header__title">
+        <span class="header__icon">🧪</span>
+        <h1>Painel de Testes</h1>
+      </div>
+      <div class="header__right">
+        <button class="btn-log-toggle" id="logToggle" onclick="toggleLog()">📋 Log</button>
+        <div class="ws-status" id="wsStatus">
+          <span class="ws-dot"></span>
+          <span class="ws-label">Conectando…</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="main">
+
+      <!-- ── Pessoas (sidebar) ── -->
+      <div class="people-sidebar">
+        <div class="people-sidebar__header">
+          <span class="people-sidebar__title">Pessoas</span>
+          <button class="btn-add-person" onclick="addPerson()">+</button>
+        </div>
+        <div class="people-list" id="peopleList">
+          <div class="people-empty">Clique em + para adicionar</div>
+        </div>
+      </div>
+
+      <!-- ── Detalhe da pessoa ── -->
+      <div class="person-view">
+
+        <div class="person-placeholder" id="personPlaceholder">
+          <div class="person-placeholder__icon">👤</div>
+          <div class="person-placeholder__text">Selecione ou crie uma pessoa</div>
+        </div>
+
+        <div class="person-detail" id="personDetail">
+
+          <div class="person-tabs-bar" id="personTabsBar">
+            <button class="ptab active" data-ptab="wa">💬 WhatsApp</button>
+            <button class="ptab" data-ptab="ig">📸 Instagram</button>
+            <button class="ptab" data-ptab="email">📧 Email</button>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="ptab-pane active" id="ptab-wa">
+            <div class="channel-id-bar">
+              <div class="cid-field">
+                <label>Nome</label>
+                <input type="text" id="wa-name" />
+              </div>
+              <div class="cid-field cid-field--wide">
+                <label>Telefone</label>
+                <input type="text" id="wa-phone" />
+              </div>
+              <button class="btn-gen" title="Gerar novo" onclick="refreshPerson('wa')">↻</button>
+            </div>
+            <div class="chat-messages" id="wa-messages">
+              <div class="chat-empty">Nenhuma mensagem ainda…</div>
+            </div>
+            <div class="chat-compose">
+              <div class="template-bar">
+                <span class="template-label">Template:</span>
+                <div class="template-chips" id="wa-chips"></div>
+              </div>
+              <div class="chat-compose__row">
+                <textarea id="wa-text" rows="2" placeholder="Mensagem…"></textarea>
+                <button class="btn-chat-send btn-chat-send--wa" onclick="sendWA()">→</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Instagram -->
+          <div class="ptab-pane" id="ptab-ig">
+            <div class="channel-id-bar">
+              <div class="cid-field">
+                <label>Nome</label>
+                <input type="text" id="ig-name" />
+              </div>
+              <div class="cid-field cid-field--wide">
+                <label>PSID</label>
+                <input type="text" id="ig-psid" />
+              </div>
+              <button class="btn-gen" title="Gerar novo" onclick="refreshPerson('ig')">↻</button>
+            </div>
+            <div class="chat-messages" id="ig-messages">
+              <div class="chat-empty">Nenhuma mensagem ainda…</div>
+            </div>
+            <div class="chat-compose">
+              <div class="template-bar">
+                <span class="template-label">Template:</span>
+                <div class="template-chips" id="ig-chips"></div>
+              </div>
+              <div class="chat-compose__row">
+                <textarea id="ig-text" rows="2" placeholder="Mensagem…"></textarea>
+                <button class="btn-chat-send btn-chat-send--ig" onclick="sendIG()">→</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="ptab-pane" id="ptab-email">
+            <div class="channel-id-bar">
+              <div class="cid-field">
+                <label>Nome</label>
+                <input type="text" id="em-name" />
+              </div>
+              <div class="cid-field cid-field--wide">
+                <label>Email</label>
+                <input type="text" id="em-address" />
+              </div>
+              <button class="btn-gen" title="Gerar novo" onclick="refreshPerson('email')">↻</button>
+            </div>
+            <div class="email-thread" id="em-messages">
+              <div class="chat-empty">Nenhuma mensagem ainda…</div>
+            </div>
+            <div class="email-compose">
+              <div class="email-compose__poll">
+                <button class="btn-poll" id="em-poll-btn" onclick="pollEmail()">🔄 Verificar agora</button>
+                <span class="email-compose__poll-hint">Processa emails recebidos</span>
+              </div>
+              <div class="template-bar">
+                <span class="template-label">Template:</span>
+                <div class="template-chips" id="em-chips"></div>
+              </div>
+              <div class="cid-field" style="margin-bottom:6px">
+                <label>Assunto</label>
+                <input type="text" id="em-subject" placeholder="(opcional)" />
+              </div>
+              <div class="chat-compose__row">
+                <textarea id="em-text" rows="2" placeholder="Mensagem…"></textarea>
+                <button class="btn-chat-send btn-chat-send--em" onclick="sendEM()">→</button>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /person-detail -->
+      </div><!-- /person-view -->
+
+    </div><!-- /main -->
+
+    <!-- ── Log drawer ── -->
+    <div class="log-drawer" id="logDrawer">
+      <div class="log-header">
+        <span>Log de Eventos</span>
+        <button class="btn-clear" onclick="clearLog()">Limpar</button>
+      </div>
+      <div class="log-body" id="logBody">
+        <div class="log-empty">Aguardando eventos…</div>
+      </div>
+    </div>
+
+  </div><!-- /layout -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "saas-juridico",
+  "scripts": {
+    "dev": "app/node_modules/.bin/concurrently -n app,crm,evolution -c blue,green,yellow \"npm --prefix app run dev\" \"npm --prefix crm-mock start\" \"npm --prefix evolution-api run dev:server\""
+  }
+}
